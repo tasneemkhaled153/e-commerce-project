@@ -33,7 +33,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     setError(null);
     try {
       const response = await wishlistService.getWishlist();
-      setWishlist(response.data.data);
+      setWishlist(response.data.map(product => ({ _id: product._id, product })));
     } catch (err) {
       console.error('Error fetching wishlist:', err);
       setError('Failed to load wishlist. Please try again later.');

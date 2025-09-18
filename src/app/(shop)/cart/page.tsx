@@ -82,7 +82,7 @@ export default function CartPage() {
             />
           </svg>
           <h2 className="text-2xl font-medium text-gray-900 mb-4">Your cart is empty</h2>
-          <p className="text-gray-500 mb-6">Looks like you haven't added any products to your cart yet.</p>
+          <p className="text-gray-500 mb-6">Looks like you haven&apos;t added any products to your cart yet.</p>
           <Link 
             href="/products" 
             className="inline-block bg-primary text-white py-2 px-6 rounded-md hover:bg-primary-dark transition-colors"

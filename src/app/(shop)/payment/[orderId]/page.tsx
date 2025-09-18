@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { orderService } from '@/services';
+import { Order } from '@/types/order';
 
 export default function PaymentPage() {
   const params = useParams();
@@ -12,7 +13,7 @@ export default function PaymentPage() {
   
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [order, setOrder] = useState<any>(null);
+  const [order, setOrder] = useState<Order | null>(null);
   const [paymentProcessing, setPaymentProcessing] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
   
@@ -232,7 +233,7 @@ export default function PaymentPage() {
             </div>
             
             <div className="max-h-64 overflow-y-auto mb-4">
-              {order.cartItems.map((item: any) => (
+              {order.cartItems.map((item) => (
                 <div key={item._id} className="flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0">
                   <div className="flex items-center">
                     <div className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-md border border-gray-200 mr-4">
@@ -244,10 +245,10 @@ export default function PaymentPage() {
                     </div>
                     <div>
                       <p className="text-sm font-medium text-gray-900 truncate max-w-[150px]">{item.product.title}</p>
-                      <p className="text-xs text-gray-500">Qty: {item.quantity}</p>
+                      <p className="text-xs text-gray-500">Qty: {item.count}</p>
                     </div>
                   </div>
-                  <p className="text-sm font-medium text-gray-900">${(item.price * item.quantity).toFixed(2)}</p>
+                  <p className="text-sm font-medium text-gray-900">${(item.price * item.count).toFixed(2)}</p>
                 </div>
               ))}
             </div>

@@ -24,7 +24,7 @@ export default function WishlistPage() {
         return;
       }
       
-      await addToCart(productId, 1);
+      await addToCart(productId);
       await removeFromWishlist(productId);
     } catch (err) {
       console.error('Error moving item to cart:', err);
@@ -85,7 +85,7 @@ export default function WishlistPage() {
             />
           </svg>
           <h2 className="text-2xl font-medium text-gray-900 mb-4">Your wishlist is empty</h2>
-          <p className="text-gray-500 mb-6">Save items you like to your wishlist and they'll appear here.</p>
+          <p className="text-gray-500 mb-6">Save items you like to your wishlist and they&apos;ll appear here.</p>
           <Link
             href="/products"
             className="inline-block bg-primary text-white py-2 px-6 rounded-md hover:bg-primary-dark transition-colors"

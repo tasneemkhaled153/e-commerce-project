@@ -10,7 +10,7 @@ interface CartContextType {
   cartTotal: number;
   loading: boolean;
   error: string | null;
-  addToCart: (productId: string, quantity?: number) => Promise<void>;
+  addToCart: (productId: string) => Promise<void>;
   updateCartItem: (itemId: string, quantity: number) => Promise<void>;
   removeFromCart: (itemId: string) => Promise<void>;
   clearCart: () => Promise<void>;
@@ -36,8 +36,8 @@ export function CartProvider({ children }: CartProviderProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-  const cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+  const cartCount = cart.reduce((total, item) => total + item.count, 0);
+  const cartTotal = cart.reduce((total, item) => total + (item.price * item.count), 0);
 
   const refreshCart = async () => {
     setLoading(true);
@@ -57,11 +57,11 @@ export function CartProvider({ children }: CartProviderProps) {
     refreshCart();
   }, []);
 
-  const addToCart = async (productId: string, quantity: number = 1) => {
+  const addToCart = async (productId: string) => {
     setLoading(true);
     setError(null);
     try {
-      await cartService.addToCart(productId, quantity);
+      await cartService.addToCart(productId);
       await refreshCart();
     } catch (err) {
       console.error('Error adding to cart:', err);
@@ -75,7 +75,7 @@ export function CartProvider({ children }: CartProviderProps) {
     setLoading(true);
     setError(null);
     try {
-      await cartService.updateCartItem(itemId, quantity);
+      await cartService.updateCartItemQuantity(itemId, quantity);
       await refreshCart();
     } catch (err) {
       console.error('Error updating cart item:', err);
@@ -89,7 +89,7 @@ export function CartProvider({ children }: CartProviderProps) {
     setLoading(true);
     setError(null);
     try {
-      await cartService.removeFromCart(itemId);
+      await cartService.removeCartItem(itemId);
       await refreshCart();
     } catch (err) {
       console.error('Error removing from cart:', err);

@@ -279,7 +279,7 @@ export default function CheckoutPage() {
           </svg>
           <h2 className="text-2xl font-medium text-gray-900 mb-4">Thank you for your order!</h2>
           <p className="text-gray-500 mb-2">Your order number is: <span className="font-medium">{orderId}</span></p>
-          <p className="text-gray-500 mb-6">We've sent a confirmation email to {shippingInfo.email}</p>
+          <p className="text-gray-500 mb-6">We&apos;ve sent a confirmation email to {shippingInfo.email}</p>
           <p className="text-gray-500 mb-6">You will be redirected to your order details page shortly...</p>
           <Link 
             href={`/account/orders/${orderId}`} 

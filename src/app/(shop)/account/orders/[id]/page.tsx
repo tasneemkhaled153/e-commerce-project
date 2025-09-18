@@ -4,13 +4,14 @@ import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { orderService, authService } from '@/services';
+import { Order } from '@/types/order';
 
 export default function OrderDetailPage() {
   const params = useParams();
   const router = useRouter();
   const orderId = params.id as string;
   
-  const [order, setOrder] = useState<any>(null);
+  const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -144,7 +145,7 @@ export default function OrderDetailPage() {
                   </tr>
                 </thead>
                 <tbody className="bg-white divide-y divide-gray-200">
-                  {order.cartItems.map((item: any) => (
+                  {order.cartItems.map((item) => (
                     <tr key={item._id}>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
@@ -166,10 +167,10 @@ export default function OrderDetailPage() {
                         <div className="text-sm text-gray-900">${item.price.toFixed(2)}</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{item.quantity}</div>
+                        <div className="text-sm text-gray-900">{item.count}</div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right">
-                        <div className="text-sm font-medium text-gray-900">${(item.price * item.quantity).toFixed(2)}</div>
+                        <div className="text-sm font-medium text-gray-900">${(item.price * item.count).toFixed(2)}</div>
                       </td>
                     </tr>
                   ))}
@@ -205,7 +206,7 @@ export default function OrderDetailPage() {
                   </div>
                   <div className="ml-4">
                     <h3 className="text-md font-medium text-gray-900">Payment Confirmed</h3>
-                    <p className="text-sm text-gray-500">{new Date(order.paidAt).toLocaleString()}</p>
+                    <p className="text-sm text-gray-500">{order.paidAt ? new Date(order.paidAt).toLocaleString() : 'N/A'}</p>
                   </div>
                 </div>
               )}
@@ -239,7 +240,7 @@ export default function OrderDetailPage() {
                   </div>
                   <div className="ml-4">
                     <h3 className="text-md font-medium text-gray-900">Order Delivered</h3>
-                    <p className="text-sm text-gray-500">{new Date(order.deliveredAt).toLocaleString()}</p>
+                    <p className="text-sm text-gray-500">{order.deliveredAt ? new Date(order.deliveredAt).toLocaleString() : 'N/A'}</p>
                   </div>
                 </div>
               ) : (
@@ -296,14 +297,14 @@ export default function OrderDetailPage() {
             
             <div className="mb-4">
               <p className="text-gray-700">
-                <span className="font-medium">Method:</span> {order.paymentMethod === 'card' ? 'Credit Card' : 'Cash on Delivery'}
+                <span className="font-medium">Method:</span> {order.paymentMethodType === 'card' ? 'Credit Card' : 'Cash on Delivery'}
               </p>
               <p className="text-gray-700">
                 <span className="font-medium">Status:</span> {order.isPaid ? 'Paid' : 'Pending'}
               </p>
               {order.isPaid && (
                 <p className="text-gray-700">
-                  <span className="font-medium">Date:</span> {new Date(order.paidAt).toLocaleDateString()}
+                  <span className="font-medium">Date:</span> {order.paidAt ? new Date(order.paidAt).toLocaleDateString() : 'N/A'}
                 </p>
               )}
             </div>

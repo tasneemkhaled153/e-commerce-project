@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { authService } from '@/services';
 import { User } from '@/types/auth';
 
@@ -72,12 +73,12 @@ export default function AccountPage() {
               >
                 Change Password
               </a>
-              <a 
+              <Link 
                 href="/account/orders" 
                 className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-secondary hover:bg-secondary/90"
               >
                 View Orders
-              </a>
+              </Link>
               <a 
                 href="/account/addresses" 
                 className="inline-flex items-center px-4 py-2 border border-gray-300 text-sm font-medium rounded-md shadow-sm text-gray-700 bg-white hover:bg-gray-50"

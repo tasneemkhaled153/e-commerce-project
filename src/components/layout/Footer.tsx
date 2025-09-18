@@ -120,7 +120,7 @@ export default function Footer() {
               />
               <button
                 type="submit"
-                className="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-r-md"
+                className="bg-main hover:bg-main/90 text-white px-4 py-2 rounded-r-md transition-colors"
               >
                 Subscribe
               </button>

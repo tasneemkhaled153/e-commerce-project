@@ -29,13 +29,13 @@ export default function FeaturedProducts() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Featured Products</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="container mx-auto px-4 py-16">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-10 text-primary drop-shadow-lg animate-fadeIn">Featured Products</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
           {[...Array(8)].map((_, index) => (
-            <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
-              <div className="h-48 bg-gray-200"></div>
-              <div className="p-4">
+            <div key={index} className="bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden animate-pulse border border-white/20">
+              <div className="h-48 bg-gradient-to-br from-gray-200 via-gray-100 to-gray-300"></div>
+              <div className="p-6">
                 <div className="h-4 bg-gray-200 rounded w-3/4 mb-2"></div>
                 <div className="h-4 bg-gray-200 rounded w-1/2 mb-4"></div>
                 <div className="h-6 bg-gray-200 rounded w-1/4"></div>
@@ -49,9 +49,9 @@ export default function FeaturedProducts() {
 
   if (error || products.length === 0) {
     return (
-      <div className="container mx-auto px-4 py-12">
-        <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Featured Products</h2>
-        <div className="text-center text-gray-500">
+      <div className="container mx-auto px-4 py-16">
+        <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-10 text-primary drop-shadow-lg animate-fadeIn">Featured Products</h2>
+        <div className="text-center text-gray-500 animate-fadeIn">
           {error || 'No products available'}
         </div>
       </div>
@@ -59,23 +59,28 @@ export default function FeaturedProducts() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-12">
-      <h2 className="text-2xl md:text-3xl font-bold text-center mb-8">Featured Products</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div className="container mx-auto px-4 py-16">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-10 text-primary drop-shadow-lg animate-fadeIn">Featured Products</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {products.map((product) => (
-          <div key={product._id} className="bg-white rounded-lg shadow-md overflow-hidden transition-transform hover:shadow-lg">
+          <div key={product._id} className="bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl overflow-hidden border border-white/20 transition-transform duration-300 hover:scale-105 hover:shadow-2xl group animate-fadeIn">
             <Link href={`/products/${product._id}`}>
-              <div className="h-48 overflow-hidden">
+              <div className="h-48 overflow-hidden relative">
                 <img 
                   src={product.imageCover || '/images/placeholder.png'} 
                   alt={product.title} 
-                  className="w-full h-full object-cover transition-transform hover:scale-105"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                 />
+                {product.priceAfterDiscount && (
+                  <div className="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded shadow-lg animate-bounce">
+                    Sale
+                  </div>
+                )}
               </div>
             </Link>
-            <div className="p-4">
+            <div className="p-6">
               <Link href={`/products/${product._id}`}>
-                <h3 className="font-medium text-gray-900 mb-1 hover:text-primary">{product.title}</h3>
+                <h3 className="font-bold text-gray-900 mb-1 hover:text-primary truncate text-lg drop-shadow-sm">{product.title}</h3>
               </Link>
               {product.category && (
                 <Link href={`/categories/${product.category._id}`} className="text-sm text-gray-500 hover:text-primary">
@@ -84,7 +89,7 @@ export default function FeaturedProducts() {
               )}
               <div className="mt-2 flex items-center justify-between">
                 <div>
-                  <span className="text-lg font-bold text-primary">${product.price}</span>
+                  <span className="text-xl font-bold text-primary">${product.price}</span>
                   {product.priceAfterDiscount && (
                     <span className="text-sm text-gray-500 line-through ml-2">
                       ${product.priceAfterDiscount}
@@ -92,7 +97,7 @@ export default function FeaturedProducts() {
                   )}
                 </div>
                 <button 
-                  className="p-2 rounded-full bg-gray-100 hover:bg-primary hover:text-white transition-colors"
+                  className="p-2 rounded-full bg-white/80 hover:bg-primary hover:text-white transition-colors shadow-md"
                   aria-label="Add to cart"
                 >
                   <svg 
@@ -115,10 +120,10 @@ export default function FeaturedProducts() {
           </div>
         ))}
       </div>
-      <div className="text-center mt-8">
+      <div className="text-center mt-10 animate-fadeIn">
         <Link 
           href="/products" 
-          className="inline-block bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-md font-medium transition-colors"
+          className="inline-block bg-gradient-to-r from-primary to-pink-500 hover:from-pink-500 hover:to-primary text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl"
         >
           View All Products
         </Link>

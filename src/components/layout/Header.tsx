@@ -49,26 +49,26 @@ export default function Header() {
   };
 
   return (
-    <header className="bg-white shadow-md">
+    <header className="bg-white shadow-md sticky top-0 z-50">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="text-2xl font-bold text-primary">
-            E-Commerce
+          <Link href="/" className="text-2xl font-bold text-main">
+            🛍️ E-Commerce
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex space-x-8">
-            <Link href="/" className="text-gray-600 hover:text-primary">
+            <Link href="/" className="text-gray-600 hover:text-main transition-colors">
               Home
             </Link>
-            <Link href="/products" className="text-gray-600 hover:text-primary">
+            <Link href="/products" className="text-gray-600 hover:text-main transition-colors">
               Products
             </Link>
-            <Link href="/categories" className="text-gray-600 hover:text-primary">
+            <Link href="/categories" className="text-gray-600 hover:text-main transition-colors">
               Categories
             </Link>
-            <Link href="/brands" className="text-gray-600 hover:text-primary">
+            <Link href="/brands" className="text-gray-600 hover:text-main transition-colors">
               Brands
             </Link>
           </nav>
@@ -79,8 +79,8 @@ export default function Header() {
             <div className="relative">
               <input
                 type="text"
-                placeholder="Search..."
-                className="w-40 lg:w-60 px-3 py-1 border rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                placeholder="Search products..."
+                className="w-40 lg:w-60 px-3 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-main focus:border-main"
               />
               <button className="absolute right-2 top-1/2 transform -translate-y-1/2">
                 <svg
@@ -101,7 +101,7 @@ export default function Header() {
             </div>
 
             {/* Wishlist */}
-            <Link href="/wishlist" className="text-gray-600 hover:text-primary relative">
+            <Link href="/wishlist" className="text-gray-600 hover:text-main relative transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"
@@ -117,14 +117,14 @@ export default function Header() {
                 />
               </svg>
               {wishlistCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-main text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                   {wishlistCount}
                 </span>
               )}
             </Link>
 
             {/* Cart */}
-            <Link href="/cart" className="text-gray-600 hover:text-primary relative">
+            <Link href="/cart" className="text-gray-600 hover:text-main relative transition-colors">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-6 w-6"
@@ -140,7 +140,7 @@ export default function Header() {
                 />
               </svg>
               {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="absolute -top-2 -right-2 bg-main text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -154,7 +154,7 @@ export default function Header() {
                 <div>
                   <button
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    className="flex items-center space-x-1 text-gray-600 hover:text-primary focus:outline-none"
+                    className="flex items-center space-x-1 text-gray-600 hover:text-main focus:outline-none transition-colors"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -204,7 +204,7 @@ export default function Header() {
               ) : (
                 <Link
                   href="/login"
-                  className="flex items-center space-x-1 text-gray-600 hover:text-primary"
+                  className="flex items-center space-x-1 text-gray-600 hover:text-main transition-colors"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +230,7 @@ export default function Header() {
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-gray-600 hover:text-primary focus:outline-none"
+              className="text-gray-600 hover:text-main focus:outline-none transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -265,28 +265,28 @@ export default function Header() {
             <div className="flex flex-col space-y-4">
               <Link
                 href="/"
-                className="text-gray-600 hover:text-primary"
+                className="text-gray-600 hover:text-main transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
                 href="/products"
-                className="text-gray-600 hover:text-primary"
+                className="text-gray-600 hover:text-main transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Products
               </Link>
               <Link
                 href="/categories"
-                className="text-gray-600 hover:text-primary"
+                className="text-gray-600 hover:text-main transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Categories
               </Link>
               <Link
                 href="/brands"
-                className="text-gray-600 hover:text-primary"
+                className="text-gray-600 hover:text-main transition-colors"
                 onClick={() => setIsMenuOpen(false)}
               >
                 Brands
@@ -295,14 +295,14 @@ export default function Header() {
                 <div className="flex space-x-4">
                   <Link
                     href="/wishlist"
-                    className="text-gray-600 hover:text-primary"
+                    className="text-gray-600 hover:text-main transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Wishlist
                   </Link>
                   <Link
                     href="/cart"
-                    className="text-gray-600 hover:text-primary"
+                    className="text-gray-600 hover:text-main transition-colors"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Cart
@@ -310,7 +310,7 @@ export default function Header() {
                   {user ? (
                     <Link
                       href="/account"
-                      className="text-gray-600 hover:text-primary"
+                      className="text-gray-600 hover:text-main transition-colors"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       My Account
@@ -318,7 +318,7 @@ export default function Header() {
                   ) : (
                     <Link
                       href="/login"
-                      className="text-gray-600 hover:text-primary"
+                      className="text-gray-600 hover:text-main transition-colors"
                       onClick={() => setIsMenuOpen(false)}
                     >
                       Login
@@ -330,8 +330,8 @@ export default function Header() {
                 <div className="relative">
                   <input
                     type="text"
-                    placeholder="Search..."
-                    className="w-full px-3 py-2 border rounded-full text-sm focus:outline-none focus:ring-1 focus:ring-primary"
+                    placeholder="Search products..."
+                    className="w-full px-3 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-main focus:border-main"
                   />
                   <button className="absolute right-3 top-1/2 transform -translate-y-1/2">
                     <svg

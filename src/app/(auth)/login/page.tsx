@@ -78,7 +78,7 @@ export default function LoginPage() {
                 </Link>
               </div>
               <div className="mt-4">
-                Don't have an account?{' '}
+                Don&apos;t have an account?{' '}
                 <Link href="/register" className="text-primary hover:underline font-medium">
                   Sign up
                 </Link>
